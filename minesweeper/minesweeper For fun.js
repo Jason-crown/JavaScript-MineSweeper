@@ -3,8 +3,8 @@
 var p; // shortcut to reference prototypes
 var lib={};var ss={};var img={};
 lib.ssMetadata = [
-		{name:"mindsweeper For fun_atlas_1", frames: [[1282,587,541,528],[0,1250,1247,395],[1282,0,557,585],[0,0,1280,1248],[1249,1250,768,432]]},
-		{name:"mindsweeper For fun_atlas_2", frames: [[1513,549,174,78],[1513,348,262,102],[1513,452,211,95],[1726,531,211,95],[1328,1078,317,122],[1240,654,252,206],[0,994,1326,155],[1494,654,529,82],[1782,0,82,529],[1494,738,529,82],[1328,862,216,214],[1440,0,340,346],[1024,0,414,384],[504,0,518,424],[500,498,480,484],[0,0,502,496],[0,498,498,494],[982,654,256,256],[1024,386,487,266]]}
+		{name:"minesweeper For fun_atlas_1", frames: [[1282,587,541,528],[0,1250,1247,395],[1282,0,557,585],[0,0,1280,1248],[1249,1250,768,432]]},
+		{name:"minesweeper For fun_atlas_2", frames: [[1513,549,174,78],[1513,348,262,102],[1513,452,211,95],[1726,531,211,95],[1328,1078,317,122],[1240,654,252,206],[0,994,1326,155],[1494,654,529,82],[1782,0,82,529],[1494,738,529,82],[1328,862,216,214],[1440,0,340,346],[1024,0,414,384],[504,0,518,424],[500,498,480,484],[0,0,502,496],[0,498,498,494],[982,654,256,256],[1024,386,487,266]]}
 ];
 
 
@@ -29,168 +29,168 @@ lib.ssMetadata = [
 
 
 (lib.CachedBmp_13 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(0);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_12 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(1);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_11 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(2);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_9 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(3);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_10 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(4);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_7 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(5);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_6 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(6);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_5 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(7);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_4 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(8);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_3 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(9);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_2 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_1"]);
+	this.initialize(ss["minesweeper For fun_atlas_1"]);
 	this.gotoAndStop(0);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.CachedBmp_1 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_1"]);
+	this.initialize(ss["minesweeper For fun_atlas_1"]);
 	this.gotoAndStop(1);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Bitmap14 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_1"]);
+	this.initialize(ss["minesweeper For fun_atlas_1"]);
 	this.gotoAndStop(2);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Bitmap3 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(10);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Bitmap4 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(11);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Bitmap5 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(12);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Bitmap6 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(13);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Bitmap7 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(14);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Bitmap8 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(15);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Bitmap9 = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(16);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.bomb = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_1"]);
+	this.initialize(ss["minesweeper For fun_atlas_1"]);
 	this.gotoAndStop(3);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Flag = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(17);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Startbg = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_2"]);
+	this.initialize(ss["minesweeper For fun_atlas_2"]);
 	this.gotoAndStop(18);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Winscreen = function() {
-	this.initialize(ss["mindsweeper For fun_atlas_1"]);
+	this.initialize(ss["minesweeper For fun_atlas_1"]);
 	this.gotoAndStop(4);
 }).prototype = p = new cjs.Sprite();
 // helper functions:
@@ -565,7 +565,7 @@ p.nominalBounds = new cjs.Rectangle(-1,-1,59,60);
 
 
 // stage content:
-(lib.mindsweeperForfun = function(mode,startPosition,loop,reversed) {
+(lib.minesweeperForfun = function(mode,startPosition,loop,reversed) {
 if (loop == null) { loop = true; }
 if (reversed == null) { reversed = false; }
 	var props = new Object();
@@ -1762,8 +1762,8 @@ lib.properties = {
 	color: "#FFFFFF",
 	opacity: 1.00,
 	manifest: [
-		{src:"images/mindsweeper For fun_atlas_1.png?1750436014898", id:"mindsweeper For fun_atlas_1"},
-		{src:"images/mindsweeper For fun_atlas_2.png?1750436014899", id:"mindsweeper For fun_atlas_2"},
+		{src:"images/minesweeper For fun_atlas_1.png?1750436014898", id:"minesweeper For fun_atlas_1"},
+		{src:"images/minesweeper For fun_atlas_2.png?1750436014899", id:"minesweeper For fun_atlas_2"},
 		{src:"sounds/explSound.mp3?1750436014935", id:"explSound"},
 		{src:"sounds/Lose.mp3?1750436014935", id:"Lose"},
 		{src:"sounds/Win.mp3?1750436014935", id:"Win"},
