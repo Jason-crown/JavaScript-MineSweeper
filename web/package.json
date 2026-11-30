@@ -1,0 +1,12 @@
+{
+  "name": "minesweeper-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minesweeper in plain HTML, CSS and JavaScript",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

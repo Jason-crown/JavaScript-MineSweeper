@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minesweeper</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script type="module" src="src/ui.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Minesweeper</h1>
+
+    <form id="setup" class="panel">
+      <div class="fields">
+        <label>Height <input name="rows" type="number" min="1" max="60" value="9" required></label>
+        <label>Width <input name="cols" type="number" min="1" max="60" value="9" required></label>
+        <label>Bombs <input name="mines" type="number" min="0" value="10" required></label>
+      </div>
+      <fieldset class="load">
+        <legend>Board loading</legend>
+        <label><input type="radio" name="load" value="instant"> Instant</label>
+        <label><input type="radio" name="load" value="timed" checked> Timed</label>
+      </fieldset>
+      <button type="submit">Play</button>
+    </form>
+
+    <section id="game" hidden>
+      <div class="hud panel">
+        <span id="bombs-left" aria-live="polite"></span>
+        <span id="flag-counter"></span>
+        <button id="flag-mode" type="button" aria-pressed="false" title="Shift also toggles flag mode">⚑ Flag mode: off</button>
+        <button id="new-game" type="button">New game</button>
+      </div>
+      <div id="board" role="grid" aria-label="Minesweeper board"></div>
+      <p class="hint">Click to reveal. Right-click or Shift to flag. Click a number whose flags are all placed to open its neighbours.</p>
+    </section>
+
+    <div id="result" class="overlay" hidden>
+      <div class="panel">
+        <h2 id="result-title"></h2>
+        <button id="play-again" type="button">Play again</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

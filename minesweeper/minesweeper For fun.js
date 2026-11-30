@@ -592,21 +592,26 @@ if (reversed == null) { reversed = false; }
 		this.instantGlow.visible = false
 		this.play2_btn.addEventListener('click', enterGameSet)
 		function enterGameSet() {
-			var hight = $('#gameHight').val()
-			var length = $('#gameLength').val()
-			var bomb = $('#bombAmount').val()
-			if (hight < 1) {
-				$('#gameHight').val(1)
+			// Parse as whole numbers; anything non-numeric or out of range is clamped
+			// so Random() can always reach the requested bomb count.
+			var hight = Math.floor(Number($('#gameHight').val()))
+			var length = Math.floor(Number($('#gameLength').val()))
+			var bomb = Math.floor(Number($('#bombAmount').val()))
+			if (!(hight >= 1)) {
 				hight = 1
 			}
-			if (length < 1) {
-				$('#gameLength').val(1)
+			if (!(length >= 1)) {
 				length = 1
 			}
-			if (bombAmount > hight * length) {
-				$('#bombAmount').val(hight * length)
-				bombAmount = hight * length
+			if (!(bomb >= 0)) {
+				bomb = 0
 			}
+			if (bomb > hight * length) {
+				bomb = hight * length
+			}
+			$('#gameHight').val(hight)
+			$('#gameLength').val(length)
+			$('#bombAmount').val(bomb)
 			framfunction(hight, length, bomb)
 			_this.gotoAndStop(2)
 		}
@@ -655,7 +660,9 @@ if (reversed == null) { reversed = false; }
 		this.addChild(boxSpace);
 		var bombsleft = 0;
 		var bombsCount = 0
-		var checkMode = false;
+		var checkmode = false;
+		var EXPLOD = null;
+		var boxTimer = null;
 		var checkFlag = 0;
 		var flag_arr = []
 		var flagevent = false;
@@ -668,6 +675,11 @@ if (reversed == null) { reversed = false; }
 		var CI = 0;
 		createVariables();
 		start()
+		// Only ever keep one Shift listener, even if this frame runs again.
+		if (window.minesweeperKeyDown) {
+			document.removeEventListener('keydown', window.minesweeperKeyDown);
+		}
+		window.minesweeperKeyDown = keyDown;
 		document.addEventListener('keydown', keyDown);
 		function keyDown(evt) {
 			if (evt.which == 16) {
@@ -745,9 +757,8 @@ if (reversed == null) { reversed = false; }
 			}
 		}
 		function createVariables() {
-			for (i = 0; i < stageshight; i++) {
-				var str = "box_arr[" + i + "] = []";
-				eval(str);
+			for (var i = 0; i < stageshight; i++) {
+				box_arr[i] = [];
 			}
 		}
 		function ajoutebox() {
@@ -1133,7 +1144,7 @@ if (reversed == null) { reversed = false; }
 						}
 					}
 				}
-			} else if ((Y == stageshight - 1) && ((X != 0) || (X != stageslength - 1))) {
+			} else if ((Y == stageshight - 1) && ((X != 0) && (X != stageslength - 1))) {
 				console.log("A");
 				for (var ymovement = 0; ymovement <= 1; ymovement++) {
 					for (var xmovement = 1; xmovement <= 3; xmovement++) {
@@ -1159,7 +1170,7 @@ if (reversed == null) { reversed = false; }
 						}
 					}
 				}
-			} else if ((Y == 0) && ((X != 0) || (X != stageslength - 1))) {
+			} else if ((Y == 0) && ((X != 0) && (X != stageslength - 1))) {
 				console.log("B");
 				for (var ymovement = -1; ymovement <= 0; ymovement++) {
 					for (var xmovement = 1; xmovement <= 3; xmovement++) {
@@ -1185,7 +1196,7 @@ if (reversed == null) { reversed = false; }
 						}
 					}
 				}
-			} else if ((X == stageslength - 1) && ((Y != 0) || (Y != stageshight - 1))) {
+			} else if ((X == stageslength - 1) && ((Y != 0) && (Y != stageshight - 1))) {
 				console.log("C");
 				for (var ymovement = 1; ymovement <= 3; ymovement++) {
 					for (var xmovement = 1; xmovement <= 2; xmovement++) {
@@ -1211,7 +1222,7 @@ if (reversed == null) { reversed = false; }
 						}
 					}
 				}
-			} else if ((X == 0) && ((Y != 0) || (Y != stageshight - 1))) {
+			} else if ((X == 0) && ((Y != 0) && (Y != stageshight - 1))) {
 				console.log("D");
 				for (var ymovement = 1; ymovement <= 3; ymovement++) {
 					for (var xmovement = 1; xmovement <= 2; xmovement++) {
@@ -1368,7 +1379,7 @@ if (reversed == null) { reversed = false; }
 					if ((box_arr[Y][X + xmovement - 2].currentFrame == 3) && (find(box_arr[Y][X + xmovement - 2], flag_arr))) {
 						checkFlag++
 					}
-					if ((box_arr[Y][X + xmovement - 2])) {
+					if (find(box_arr[Y][X + xmovement - 2], bombarr)) {
 						console.log("s4");
 						bombamount++
 		
@@ -1456,7 +1467,7 @@ if (reversed == null) { reversed = false; }
 						}
 					}
 				}
-			} else if ((Y == stageshight - 1) && ((X != 0) || (X != stageslength - 1))) {
+			} else if ((Y == stageshight - 1) && ((X != 0) && (X != stageslength - 1))) {
 				console.log("A");
 				for (var ymovement = 0; ymovement <= 1; ymovement++) {
 					for (var xmovement = 1; xmovement <= 3; xmovement++) {
@@ -1471,7 +1482,7 @@ if (reversed == null) { reversed = false; }
 						}
 					}
 				}
-			} else if ((Y == 0) && ((X != 0) || (X != stageslength - 1))) {
+			} else if ((Y == 0) && ((X != 0) && (X != stageslength - 1))) {
 				console.log("B");
 				for (var ymovement = -1; ymovement <= 0; ymovement++) {
 					for (var xmovement = 1; xmovement <= 3; xmovement++) {
@@ -1485,7 +1496,7 @@ if (reversed == null) { reversed = false; }
 						}
 					}
 				}
-			} else if ((X == stageslength - 1) && ((Y != 0) || (Y != stageshight - 1))) {
+			} else if ((X == stageslength - 1) && ((Y != 0) && (Y != stageshight - 1))) {
 				console.log("C");
 				for (var ymovement = 1; ymovement <= 3; ymovement++) {
 					for (var xmovement = 1; xmovement <= 2; xmovement++) {
@@ -1500,7 +1511,7 @@ if (reversed == null) { reversed = false; }
 						}
 					}
 				}
-			} else if ((X == 0) && ((Y != 0) || (Y != stageshight - 1))) {
+			} else if ((X == 0) && ((Y != 0) && (Y != stageshight - 1))) {
 				console.log("D");
 				for (var ymovement = 1; ymovement <= 3; ymovement++) {
 					for (var xmovement = 1; xmovement <= 2; xmovement++) {
@@ -1571,9 +1582,7 @@ if (reversed == null) { reversed = false; }
 				}
 			}
 			gameSizes = stageshight * stageslength
-			for (var i = 0; i < box_arr.hight; i++) {
-				box_arr.pop(); //enlève les balles du tableau
-			}
+			box_arr.length = 0; //enlève les balles du tableau
 			remember_arr = [];
 			multi_arr = []
 			wrong_arr = []
@@ -1597,7 +1606,7 @@ if (reversed == null) { reversed = false; }
 			zeros = true
 			flagmode = false
 			_this.flag_mc.visible = false
-			checkMode = false;
+			checkmode = false;
 			flagevent = false;
 			multiclickmode = false;
 			newbombs = bomb;

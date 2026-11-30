@@ -37,8 +37,7 @@ var index = 1;
 var trueindex = true;
 function Random(amount, ymax, xmax) {
 	while (trueindex) {
-		if (mocbombarr.length == amount) {
-			console.log(mocbombarr.lenght)
+		if (mocbombarr.length >= amount) {
 			return mocbombarr
 		}
 		var min = 0,
@@ -47,19 +46,9 @@ function Random(amount, ymax, xmax) {
 		var min2 = 0,
 			max2 = xmax;
 		var randNumb2 = Math.floor(Math.random() * (max2 - min2 + 1)) + min2;
-		index = 1
-		for (var c = 0; c <= mocbombarr.length; c++) {
-			var expression = new String('box_arr[' + randNumb + '][' + randNumb2 + ']')
-			console.log(eval(String(expression)))
-			if (mocbombarr[c] == eval(String(expression))) {
-				console.log(mocbombarr[c] == eval(String(expression)))
-				index = -1
-			}
-		}
-		if (index == 1) {
-			console.log(index)
-			mocbombarr.push(eval(String(expression)))
-			console.log(mocbombarr)
+		var tile = box_arr[randNumb][randNumb2]
+		if (mocbombarr.indexOf(tile) == -1) {
+			mocbombarr.push(tile)
 		}
 	}
 }</script>

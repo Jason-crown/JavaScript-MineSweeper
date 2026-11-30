@@ -1,0 +1,142 @@
+/* Styled to match the minesweeper board on my personal website. */
+:root {
+  --bg: #ffffff;
+  --panel: #f6f8fa;
+  --panel-border: #d9dee4;
+  --text: #1a1f27;
+  --muted: #5b6575;
+  --accent: #1a1f27;      /* dark navy, same as the mine squares */
+  --frame: #a3abb5;       /* thick bevel on the top and left */
+  --frame-light: #ccd2d9; /* thin bevel on the bottom and right */
+  --grid: #d6dbe1;        /* grid lines between tiles */
+  --open: #eef1f4;        /* revealed tile */
+  --hidden: #c9d1da;      /* covered tile */
+  --hidden-hover: #d6dde4;
+  --mine: #1a1f27;
+  --hit: #c9473f;         /* the mine you clicked */
+  --flag: #c9473f;
+  --tile: 28px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+}
+
+h1 { margin: 0; font-size: 2rem; font-weight: 400; letter-spacing: 0.02em; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 16px;
+}
+
+button {
+  font: inherit;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #2d3440; }
+button[aria-pressed="true"] { background: var(--hit); }
+
+#setup { display: flex; flex-direction: column; gap: 14px; min-width: min(320px, 100%); }
+.fields { display: flex; gap: 12px; flex-wrap: wrap; }
+.fields label { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 80px; }
+.fields input {
+  font: inherit;
+  padding: 6px;
+  width: 100%;
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+  background: #fff;
+}
+.load { border: 1px solid var(--panel-border); border-radius: 3px; display: flex; gap: 16px; }
+
+#game { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+.hud { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 1rem;
+  text-align: center;
+  max-width: 520px;
+}
+
+/* The board: tiles sit flush with 1px grid lines and a bevelled frame. */
+#board {
+  display: grid;
+  gap: 1px;
+  background: var(--grid);
+  border-style: solid;
+  border-color: var(--frame) var(--frame-light) var(--frame-light) var(--frame);
+  border-width: 6px 2px 2px 6px;
+  max-width: 100%;
+  overflow: auto;
+  user-select: none;
+}
+
+.tile {
+  width: var(--tile);
+  height: var(--tile);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--hidden);
+  color: var(--text);
+  font-family: Consolas, "Courier New", ui-monospace, monospace;
+  font-size: calc(var(--tile) * 0.5);
+  line-height: 1;
+}
+.tile:hover:not(.open) { background: var(--hidden-hover); }
+.tile.flagged { color: var(--flag); font-family: inherit; }
+.tile.spawn { animation: pop 0.18s ease-out; }
+.tile.open { background: var(--open); cursor: default; }
+.tile.mine { background: var(--mine); }
+.tile.mine.hit { background: var(--hit); }
+.tile.exploded { animation: boom 0.35s ease-out; }
+.tile.wrong { text-decoration: line-through; }
+
+.tile[data-n="1"] { color: #4b78c8; }
+.tile[data-n="2"] { color: #3f9a5a; }
+.tile[data-n="3"] { color: #c9473f; }
+.tile[data-n="4"] { color: #5b6b9a; }
+.tile[data-n="5"] { color: #a8382f; }
+.tile[data-n="6"] { color: #3d8f8a; }
+.tile[data-n="7"] { color: #333a44; }
+.tile[data-n="8"] { color: #7a828d; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 0.25);
+}
+.overlay .panel { text-align: center; background: #fff; box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); }
+.overlay h2 { margin-top: 0; font-size: 2.2rem; font-weight: 400; }
+
+@keyframes pop { from { transform: scale(0.3); opacity: 0; } }
+@keyframes boom { 50% { transform: scale(1.3); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.spawn, .tile.exploded { animation: none; }
+}
